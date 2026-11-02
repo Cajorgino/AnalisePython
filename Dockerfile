@@ -20,7 +20,6 @@ COPY app ./app
 COPY models ./models
 COPY analise_descritiva ./analise_descritiva
 COPY data ./data
-COPY dataset_com_id_gestante.csv ./dataset_com_id_gestante.csv
 
 EXPOSE 8010
 

@@ -21,7 +21,8 @@ def main() -> None:
     r1 = interpretar_gestante(one)
     assert r1.prompt_version == "system_v2"
     assert r1.model_id == "mock-fase2"
-    assert "Sem base longitudinal" in r1.deltas[0]
+    assert r1.deltas == []
+    assert "não está registrada" not in r1.resumo_medico
     assert r1.predicao_ecoada["classificacao_risco"] == "moderado"
 
     multi = InterpretacaoRequest(

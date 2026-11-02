@@ -86,6 +86,9 @@ class UnifiedInferenceResponse(BaseModel):
     # aliases legado
     risk: RiskLabel | None = None
     probability: float | None = Field(default=None, ge=0, le=1)
+    modelo: str | None = None
+    fonte: str | None = None
+    modo_inferencia: str | None = None
 
     model_config = ConfigDict(populate_by_name=True, serialize_by_alias=True)
 
@@ -159,6 +162,7 @@ class ModeloMetricasItem(BaseModel):
     modelo: str
     nome_exibicao: str
     balanceamento: str | None = None
+    status: str | None = None
     treino_cv: MetricSplit
     teste: MetricSplit
 
@@ -174,6 +178,7 @@ class ModelosComparacaoResponse(BaseModel):
     legendas: dict[str, str] = Field(default_factory=dict)
     mensagem: str | None = None
     experimentos_disponiveis: list[str] | None = None
+    producao: dict[str, Any] | None = None
 
 
 class GestanteDetailResponse(BaseModel):

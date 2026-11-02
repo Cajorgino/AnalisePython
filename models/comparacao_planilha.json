@@ -1,0 +1,20 @@
+{
+  "experimento": "Planilha importada",
+  "n_registros": 1884,
+  "n_cardiopatias": 21,
+  "validacao": "Validação cruzada estratificada em 5 partes, nos 1.884 registros e 21 cardiopatias. A sensibilidade é a do corte mais alto que ainda encontra cerca de 80% dos casos. Árvore de decisão, KNN e Naive Bayes só chegam a esse patamar encaminhando todas as fichas.",
+  "modelos": [
+    {"modelo": "Logistic Regression", "balanceamento": "class_weight", "status": "em uso", "auc": 0.452, "auc_dp": 0.072, "pr_auc": 0.011, "limiar": 0.0931, "sensibilidade": 0.81, "especificidade": 0.125, "valor_preditivo": 0.01, "encaminhados": 1647, "verdadeiros_positivos": 17, "falsos_negativos": 4},
+    {"modelo": "Random Forest", "balanceamento": "class_weight", "status": "comparado", "auc": 0.456, "auc_dp": 0.152, "pr_auc": 0.013, "limiar": 0.0296, "sensibilidade": 0.81, "especificidade": 0.161, "valor_preditivo": 0.011, "encaminhados": 1580, "verdadeiros_positivos": 17, "falsos_negativos": 4},
+    {"modelo": "XGBoost", "balanceamento": "scale_pos_weight", "status": "comparado", "auc": 0.504, "auc_dp": 0.162, "pr_auc": 0.014, "limiar": 0.0123, "sensibilidade": 0.81, "especificidade": 0.127, "valor_preditivo": 0.01, "encaminhados": 1644, "verdadeiros_positivos": 17, "falsos_negativos": 4},
+    {"modelo": "LightGBM", "balanceamento": "class_weight", "status": "comparado", "auc": 0.454, "auc_dp": 0.102, "pr_auc": 0.013, "limiar": 0.0027, "sensibilidade": 0.81, "especificidade": 0.136, "valor_preditivo": 0.01, "encaminhados": 1626, "verdadeiros_positivos": 17, "falsos_negativos": 4},
+    {"modelo": "CatBoost", "balanceamento": "class_weight", "status": "comparado", "auc": 0.455, "auc_dp": 0.117, "pr_auc": 0.013, "limiar": 0.0173, "sensibilidade": 0.81, "especificidade": 0.149, "valor_preditivo": 0.011, "encaminhados": 1603, "verdadeiros_positivos": 17, "falsos_negativos": 4},
+    {"modelo": "Extra Trees", "balanceamento": "class_weight", "status": "comparado", "auc": 0.438, "auc_dp": 0.132, "pr_auc": 0.013, "limiar": 0.0151, "sensibilidade": 0.81, "especificidade": 0.103, "valor_preditivo": 0.01, "encaminhados": 1688, "verdadeiros_positivos": 17, "falsos_negativos": 4},
+    {"modelo": "Gradient Boosting", "balanceamento": "nenhum", "status": "comparado", "auc": 0.507, "auc_dp": 0.111, "pr_auc": 0.014, "limiar": 0.0009, "sensibilidade": 0.857, "especificidade": 0.081, "valor_preditivo": 0.01, "encaminhados": 1730, "verdadeiros_positivos": 18, "falsos_negativos": 3},
+    {"modelo": "Decision Tree", "balanceamento": "class_weight", "status": "comparado", "auc": 0.484, "auc_dp": 0.124, "pr_auc": 0.012, "limiar": 0.0, "sensibilidade": 1.0, "especificidade": 0.0, "valor_preditivo": 0.011, "encaminhados": 1884, "verdadeiros_positivos": 21, "falsos_negativos": 0},
+    {"modelo": "SVM", "balanceamento": "class_weight", "status": "comparado", "auc": 0.571, "auc_dp": 0.103, "pr_auc": 0.031, "limiar": 0.009, "sensibilidade": 0.905, "especificidade": 0.247, "valor_preditivo": 0.013, "encaminhados": 1421, "verdadeiros_positivos": 19, "falsos_negativos": 2},
+    {"modelo": "KNN", "balanceamento": "nenhum", "status": "comparado", "auc": 0.507, "auc_dp": 0.062, "pr_auc": 0.011, "limiar": 0.0, "sensibilidade": 1.0, "especificidade": 0.0, "valor_preditivo": 0.011, "encaminhados": 1884, "verdadeiros_positivos": 21, "falsos_negativos": 0},
+    {"modelo": "Naive Bayes", "balanceamento": "nenhum", "status": "comparado", "auc": 0.46, "auc_dp": 0.098, "pr_auc": 0.01, "limiar": 0.0, "sensibilidade": 1.0, "especificidade": 0.0, "valor_preditivo": 0.011, "encaminhados": 1884, "verdadeiros_positivos": 21, "falsos_negativos": 0},
+    {"modelo": "MLP Neural Network", "balanceamento": "nenhum", "status": "comparado", "auc": 0.488, "auc_dp": 0.084, "pr_auc": 0.013, "limiar": 0.3238, "sensibilidade": 0.81, "especificidade": 0.211, "valor_preditivo": 0.011, "encaminhados": 1486, "verdadeiros_positivos": 17, "falsos_negativos": 4}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "modelo": "SVM",
+  "papel": "classificacao",
+  "analise": "regressao_logistica",
+  "limiar": 0.009,
+  "n_registros": 1884,
+  "n_cardiopatias": 21,
+  "features": [
+    "prematuridade",
+    "gestacao_gemelar",
+    "abortamentos_previos",
+    "historia_familiar_cardiopatia",
+    "diabetes_gestacional",
+    "diabetes_pre_gestacional",
+    "lupus",
+    "sindrome_sjogren",
+    "doenca_tireoide",
+    "hipertensao_cronica",
+    "hipertensao_pre_eclampsia",
+    "eclampsia",
+    "drogas_ilicitas",
+    "licitas_teratogenicas",
+    "polidramnio",
+    "oligodramnio",
+    "infeccao_materna_bacteriana",
+    "etnia",
+    "imc_gestacional_categoria",
+    "paridade"
+  ]
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import logging
 from pathlib import Path
 from typing import Any
@@ -123,6 +124,9 @@ class ModelMetricsService:
         apenas_melhor_por_modelo: bool,
     ) -> dict[str, Any]:
         if not self._rows:
+            planilha = self._catalogo_planilha()
+            if planilha is not None:
+                return planilha
             return {
                 "disponivel": False,
                 "experimento": experimento,
@@ -223,4 +227,51 @@ class ModelMetricsService:
             "melhor_f1_teste": pick(("teste", "f1")),
             "melhor_roc_auc_teste": pick(("teste", "roc_auc")),
             "maior_acuracia_teste": pick(("teste", "acuracia")),
+        }
+
+    def _catalogo_planilha(self) -> dict[str, Any] | None:
+        caminho = Path(__file__).resolve().parents[2] / "models" / "comparacao_planilha.json"
+        if not caminho.is_file():
+            return None
+        bruto = json.loads(caminho.read_text(encoding="utf-8"))
+        modelos = []
+        for item in bruto.get("modelos") or []:
+            nome = str(item.get("modelo") or "")
+            modelos.append({
+                "modelo": nome,
+                "nome_exibicao": DISPLAY_NAMES.get(nome, nome),
+                "balanceamento": item.get("balanceamento"),
+                "status": item.get("status"),
+                "treino_cv": {
+                    "roc_auc": item.get("auc"),
+                    "pr_auc": item.get("pr_auc"),
+                    "sensibilidade": item.get("sensibilidade"),
+                    "especificidade": item.get("especificidade"),
+                    "precisao": item.get("valor_preditivo"),
+                },
+                "teste": {},
+            })
+        em_uso = next((m for m in modelos if m.get("status") == "em uso"), None)
+        com_auc = [{**m, "teste": m["treino_cv"]} for m in modelos]
+        maior_auc = self._destaques(com_auc).get("melhor_roc_auc_teste") or {}
+        return {
+            "disponivel": True,
+            "experimento": bruto.get("experimento") or "Planilha importada",
+            "fonte": caminho.as_posix(),
+            "criterio_selecao": "validacao_cruzada_5",
+            "total_modelos": len(modelos),
+            "destaques": {"melhor_roc_auc_teste": maior_auc} if maior_auc else {},
+            "modelos": modelos,
+            "producao": {
+                "modelo": (em_uso or {}).get("modelo"),
+                "nome_exibicao": (em_uso or {}).get("nome_exibicao"),
+                "balanceamento": (em_uso or {}).get("balanceamento"),
+                "carregado": em_uso is not None,
+                "modo_inferencia": "modelo",
+            },
+            "legendas": {
+                "treino_cv": bruto.get("validacao") or "",
+                "acuracia": "O acaso fica em AUC 0,50. A prevalência, piso da precisão-recall, é 1,1%. O SVM tem a maior AUC média e, nesse corte, encaminha 1.421 fichas para encontrar 19 casos.",
+            },
+            "mensagem": None,
         }

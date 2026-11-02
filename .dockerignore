@@ -18,6 +18,9 @@ reports
 export
 tests
 *.joblib
+dataset.csv
+dataset_com_id_gestante.csv
+data/dataset.csv
 train_model.py
 main.py
 finish_pipeline.py

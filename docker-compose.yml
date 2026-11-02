@@ -19,7 +19,6 @@ services:
       - ./models:/app/models:ro
       - ./data:/app/data:ro
       - ./analise_descritiva:/app/analise_descritiva:ro
-      - ./dataset_com_id_gestante.csv:/app/dataset_com_id_gestante.csv:ro
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health')"]
